@@ -365,6 +365,8 @@ jobs:
           SEARXNG_TIMEOUT_SECONDS: ${{ vars.SEARXNG_TIMEOUT_SECONDS || secrets.SEARXNG_TIMEOUT_SECONDS }}
           MX_APIKEY: ${{ secrets.MX_APIKEY }}
           MX_PRIORITY: ${{ vars.MX_PRIORITY || secrets.MX_PRIORITY }}
+          # 基本面阶段总预算：默认 15s，主适配器占 60% 后给妙想留约 6s，覆盖海外 CI 网络延迟
+          FUNDAMENTAL_FETCH_TIMEOUT_SECONDS: ${{ vars.FUNDAMENTAL_FETCH_TIMEOUT_SECONDS || '20' }}
           
           # ==========================================
           # 通知渠道（可同时配置多个，全部推送）
