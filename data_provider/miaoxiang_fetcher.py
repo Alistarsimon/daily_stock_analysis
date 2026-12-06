@@ -111,7 +111,7 @@ class MiaoxiangFetcher(BaseFetcher):
         self,
         api_key: str = "",
         priority: int = 6,
-        timeout: int = 15,
+        timeout: int = 10,
         base_url: str = MX_MCP_URL,
         cache_ttl: float = MX_CACHE_TTL_SECONDS,
     ) -> None:
@@ -349,7 +349,16 @@ class MiaoxiangFetcher(BaseFetcher):
             result["errors"].append(f"miaoxiang: {exc}")
             return result
 
-        flow_item = self._find_series(series, "主力净流入")
+        # 精确选择金额列：排除“主力净流入占比/比例”，避免把百分比误当作资金额
+        candidates = [item for item in series if "主力净流入" in item["label"]]
+        flow_item = next(
+            (
+                item
+                for item in candidates
+                if "占比" not in item["label"] and "比例" not in item["label"]
+            ),
+            candidates[0] if candidates else None,
+        )
         if flow_item is None:
             result["errors"].append("miaoxiang: no capital flow table")
             return result
